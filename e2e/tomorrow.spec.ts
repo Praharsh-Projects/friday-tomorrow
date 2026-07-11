@@ -128,7 +128,9 @@ test.describe.serial('Tomorrow customer journey', () => {
       .fill('I cannot find the updated interest condition for my savings account.');
     const assistResponse = page.waitForResponse(
       (response) =>
-        response.url().includes('/v1/support/assist') && response.request().method() === 'POST',
+        response.url().includes('/v1/support/assist') &&
+        response.request().method() === 'POST' &&
+        response.ok(),
     );
     await page.getByTestId('support-assist-button').click();
     const assistPayload = await (await assistResponse).json();
