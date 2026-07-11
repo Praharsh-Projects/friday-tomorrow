@@ -3,9 +3,10 @@ import type { PropsWithChildren, ReactNode } from 'react';
 import { Pressable, RefreshControl, ScrollView, StyleSheet, Text, useWindowDimensions, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
+import { useI18n } from '@/src/i18n/I18nProvider';
+import { isHovered } from '@/src/lib/pressableState';
 import { useConnectivity } from '@/src/providers/ConnectivityProvider';
 import { colors, layout, spacing, typography } from '@/src/theme/tokens';
-import { useI18n } from '@/src/i18n/I18nProvider';
 
 import { BodyText, Display, Eyebrow } from './Typography';
 import { Brand } from './Brand';
@@ -68,7 +69,7 @@ export function TopBar({ onProfile }: { onProfile: () => void }) {
           accessibilityRole="button"
           hitSlop={8}
           onPress={onProfile}
-          style={({ pressed, hovered }) => [styles.profile, (pressed || hovered) && { backgroundColor: colors.yellow }]}
+          style={(state) => [styles.profile, (state.pressed || isHovered(state)) && { backgroundColor: colors.yellow }]}
           testID="profile-button"
         >
           <Ionicons color={colors.ink} name="person-outline" size={19} />

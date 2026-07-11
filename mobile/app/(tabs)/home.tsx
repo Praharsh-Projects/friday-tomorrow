@@ -11,6 +11,7 @@ import { BodyText, Eyebrow } from '@/src/components/Typography';
 import { ProductRow } from '@/src/features/products/ProductRow';
 import { useI18n } from '@/src/i18n/I18nProvider';
 import { formatDate, formatMoney } from '@/src/lib/format';
+import { isHovered } from '@/src/lib/pressableState';
 import { colors, spacing, typography } from '@/src/theme/tokens';
 
 export default function HomeScreen() {
@@ -57,7 +58,7 @@ export default function HomeScreen() {
                 accessibilityRole="button"
                 key={action.id}
                 onPress={() => router.push(action.actionPath as Href)}
-                style={({ pressed, hovered }) => [styles.action, (pressed || hovered) && styles.actionPressed]}
+                style={(state) => [styles.action, (state.pressed || isHovered(state)) && styles.actionPressed]}
                 testID={`action-center-item-${action.id}`}
               >
                 <View style={[styles.actionNumber, action.priority === 'high' && styles.actionNumberHigh]}><Text style={[styles.actionNumberText, action.priority === 'high' && styles.actionNumberTextHigh]}>→</Text></View>

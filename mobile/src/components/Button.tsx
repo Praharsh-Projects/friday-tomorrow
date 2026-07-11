@@ -2,6 +2,7 @@ import { Ionicons } from '@expo/vector-icons';
 import type { ComponentProps, ReactNode } from 'react';
 import { ActivityIndicator, Pressable, StyleSheet, Text, View } from 'react-native';
 
+import { isHovered } from '@/src/lib/pressableState';
 import { colors, radius, typography } from '@/src/theme/tokens';
 
 type IconName = ComponentProps<typeof Ionicons>['name'];
@@ -41,11 +42,11 @@ export function Button({
       disabled={isDisabled}
       onPress={onPress}
       testID={testID}
-      style={({ pressed, hovered }) => [
+      style={(state) => [
         styles.base,
         styles[variant],
         fullWidth && styles.fullWidth,
-        (pressed || hovered) && !isDisabled && styles.pressed,
+        (state.pressed || isHovered(state)) && !isDisabled && styles.pressed,
         isDisabled && styles.disabled,
       ]}
     >

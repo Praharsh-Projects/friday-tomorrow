@@ -2,6 +2,7 @@ import { Ionicons } from '@expo/vector-icons';
 import type { ComponentProps, ReactNode } from 'react';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 
+import { isHovered } from '@/src/lib/pressableState';
 import { colors, spacing, typography } from '@/src/theme/tokens';
 
 import { BodyText, Label } from './Typography';
@@ -40,7 +41,7 @@ export function DataRow({
       accessibilityRole="button"
       onPress={onPress}
       testID={testID}
-      style={({ pressed, hovered }) => [styles.row, (pressed || hovered) && styles.rowPressed]}
+      style={(state) => [styles.row, (state.pressed || isHovered(state)) && styles.rowPressed]}
     >
       <View style={styles.rowCopy}>
         <View style={styles.rowTitleLine}>
