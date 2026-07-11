@@ -328,6 +328,11 @@ def _seed_transaction_demo(db: Session) -> bool:
         created_at=dt(6, 8),
         expires_at=dt(6, 9),
     )
+    # Flush the referenced quote first so PostgreSQL can satisfy the
+    # transaction's immediate foreign-key check. SQLite's local demo does not
+    # expose this ordering requirement reliably.
+    db.add(quote)
+    db.flush()
     transaction = Transaction(
         id="txn-seeded-transfer",
         reference="TMR-TX-0001",
@@ -381,7 +386,6 @@ def _seed_transaction_demo(db: Session) -> bool:
         ),
         created_at=dt(6, 8),
     )
-    db.add(quote)
     db.add(transaction)
     db.add(
         OutboxEvent(
