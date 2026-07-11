@@ -8,8 +8,8 @@ services:
     # Render resolves Docker paths from the repository root, even with rootDir set.
     dockerfilePath: ./api/Dockerfile
     dockerContext: ./api
-    preDeployCommand: alembic upgrade head
-    initialDeployHook: python -m app.seed
+    # The free tier has no pre-deploy command. The container startup performs
+    # migrations and idempotent demo seeding before Uvicorn starts.
     healthCheckPath: /health/ready
     autoDeployTrigger: commit
     envVars:
