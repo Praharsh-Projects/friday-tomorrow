@@ -5,9 +5,9 @@ services:
     rootDir: api
     region: frankfurt
     plan: free
-    # Render resolves Docker paths from the repository root, even with rootDir set.
-    dockerfilePath: ./api/Dockerfile
-    dockerContext: ./api
+    # Docker paths are resolved from rootDir.
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
     # The free tier has no pre-deploy command. The container startup performs
     # migrations and idempotent demo seeding before Uvicorn starts.
     healthCheckPath: /health/ready
@@ -45,8 +45,8 @@ services:
     runtime: static
     rootDir: mobile
     buildCommand: npm ci && npm run export:web
-    # Unlike buildCommand, Render resolves this path from the repository root.
-    staticPublishPath: ./mobile/dist
+    # Static output is resolved from rootDir.
+    staticPublishPath: ./dist
     autoDeployTrigger: commit
     envVars:
       - key: NODE_VERSION
