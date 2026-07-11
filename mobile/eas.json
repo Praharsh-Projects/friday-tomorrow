@@ -15,6 +15,12 @@
         "EXPO_PUBLIC_API_URL": "https://friday-tomorrow-api.onrender.com"
       }
     },
+    "preview-simulator": {
+      "extends": "preview",
+      "ios": {
+        "simulator": true
+      }
+    },
     "production": {
       "autoIncrement": true,
       "channel": "production",

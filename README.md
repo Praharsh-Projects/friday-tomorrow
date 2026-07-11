@@ -20,6 +20,14 @@ An unofficial interview concept for the first useful release of a Swedish fintec
 
 See [architecture](docs/architecture.md), [requirements traceability](docs/requirements-traceability.md), and [production boundaries](docs/production-boundaries.md) for the design rationale.
 
+## Public interview demo
+
+- Web app: [friday-tomorrow-web.onrender.com](https://friday-tomorrow-web.onrender.com)
+- API readiness: [friday-tomorrow-api.onrender.com/health/ready](https://friday-tomorrow-api.onrender.com/health/ready)
+- EAS project: [@praharsh11/friday-tomorrow](https://expo.dev/accounts/praharsh11/projects/friday-tomorrow)
+
+Render's free API instance can take roughly a minute to wake after inactivity. The web app remains available while the API wakes and will recover when retried.
+
 ## Run the complete demo
 
 Prerequisites: Python 3.12+, Node.js 22+, npm, and (only for the container gate) Docker Compose.
@@ -48,6 +56,17 @@ make compose-demo   # PostgreSQL + API + Expo web in containers
 ```
 
 For a native rehearsal, leave `make demo-api` running, then use `npm run ios` or `npm run android` from `mobile/`. A physical device needs `EXPO_PUBLIC_API_URL` set to the computer's LAN address rather than `127.0.0.1`.
+
+Hosted native previews use the API URL from `mobile/eas.json`:
+
+```bash
+cd mobile
+npx eas-cli build --profile preview --platform android  # installable Android APK
+npx eas-cli build --profile preview --platform ios      # physical iOS; Apple signing required
+npx eas-cli build --profile preview-simulator --platform ios
+```
+
+The simulator profile is credential-free and is intended for the included iOS simulator smoke test. Physical iOS internal distribution still requires an Apple Developer team and registered device.
 
 ## Verify before the interview
 
