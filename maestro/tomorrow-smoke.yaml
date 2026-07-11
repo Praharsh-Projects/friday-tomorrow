@@ -1,0 +1,150 @@
+appId: se.friday.tomorrowconcept
+name: Tomorrow seeded customer journey
+---
+- launchApp:
+    clearState: true
+- assertVisible:
+    id: auth-submit
+- tapOn:
+    id: auth-email-input
+- inputText: demo@tomorrow.se
+- tapOn:
+    id: auth-pin-input
+- inputText: "1978"
+- hideKeyboard
+- tapOn:
+    id: auth-submit
+- assertVisible:
+    id: tab-home
+
+- tapOn:
+    id: action-center-item-.*
+- pressKey: BACK
+- assertVisible:
+    id: tab-home
+
+- tapOn:
+    id: tab-products
+- tapOn:
+    id: product-row-prod-mortgage
+- tapOn:
+    id: product-simulate-.*
+- tapOn:
+    id: simulation-amount-input
+- eraseText
+- inputText: "10000"
+- hideKeyboard
+- tapOn:
+    id: simulation-submit
+- assertVisible:
+    id: simulation-result
+- pressKey: BACK
+- pressKey: BACK
+- assertVisible:
+    id: tab-documents
+
+- tapOn:
+    id: tab-documents
+- tapOn:
+    id: document-row-doc-mortgage-terms
+- tapOn:
+    id: document-explanation-question
+- inputText: What is the mortgage interest rate?
+- hideKeyboard
+- tapOn:
+    id: document-explain-.*
+- assertVisible:
+    id: document-explanation-result
+- assertVisible:
+    id: document-citation-.*
+- tapOn:
+    id: document-open-.*
+- pressKey: BACK
+- tapOn:
+    id: document-acknowledge-.*
+    optional: true
+- tapOn:
+    id: document-ack-receipt-.*
+    optional: true
+- pressKey: BACK
+- pressKey: BACK
+
+- tapOn:
+    id: tab-inbox
+- tapOn:
+    id: notice-row-.*
+- tapOn:
+    id: notice-acknowledge-.*
+    optional: true
+- pressKey: BACK
+
+- tapOn:
+    id: tab-support
+- tapOn:
+    id: support-description-input
+- inputText: I cannot find the updated savings interest condition.
+- hideKeyboard
+- tapOn:
+    id: support-assist-button
+- assertVisible:
+    id: support-summary-input
+- tapOn:
+    id: support-create-case-button
+- tapOn:
+    id: case-message-input
+- inputText: The document from June is the one I mean.
+- hideKeyboard
+- tapOn:
+    id: case-reply-button
+- pressKey: BACK
+
+- tapOn:
+    id: profile-button
+- tapOn:
+    id: profile-transactions-link
+- tapOn:
+    id: transaction-new-transfer
+- tapOn:
+    id: transaction-amount-input
+- eraseText
+- inputText: "100"
+- hideKeyboard
+- tapOn:
+    id: transaction-request-quote
+- tapOn:
+    id: transaction-review-continue
+- tapOn:
+    id: transaction-step-up-pin
+- inputText: "1978"
+- hideKeyboard
+- tapOn:
+    id: transaction-confirm
+- assertVisible:
+    id: transaction-confirmation-screen
+- tapOn:
+    id: transaction-open-receipt
+- pressKey: BACK
+- tapOn:
+    id: transaction-done
+- pressKey: BACK
+- pressKey: BACK
+- assertVisible:
+    id: profile-lab-link
+- tapOn:
+    id: profile-lab-link
+- tapOn:
+    id: lab-run-offline
+- assertVisible:
+    id: lab-eval-.*
+- pressKey: BACK
+- tapOn:
+    id: settings-language-sv
+- assertVisible: Logga ut
+- tapOn:
+    id: settings-language-en
+- tapOn:
+    id: settings-email-notifications
+- tapOn:
+    id: logout-button
+- assertVisible:
+    id: auth-submit

@@ -1,0 +1,82 @@
+{
+  "name": "friday-tomorrow-mobile",
+  "version": "1.0.0",
+  "private": true,
+  "main": "expo-router/entry",
+  "scripts": {
+    "start": "expo start",
+    "android": "expo start --android",
+    "ios": "expo start --ios",
+    "web": "expo start --web",
+    "lint": "eslint . --max-warnings=0",
+    "typecheck": "tsc --noEmit",
+    "test": "jest --watch",
+    "test:ci": "jest --runInBand --coverage",
+    "export:web": "expo export --platform web --output-dir dist",
+    "doctor": "expo-doctor",
+    "api:generate": "sh ./scripts/generate-openapi.sh",
+    "api:check": "sh ./scripts/check-openapi.sh"
+  },
+  "dependencies": {
+    "@expo-google-fonts/manrope": "^0.4.2",
+    "@expo/vector-icons": "^15.1.1",
+    "@hookform/resolvers": "^5.4.0",
+    "@tanstack/react-query": "^5.101.2",
+    "expo": "~57.0.4",
+    "expo-constants": "~57.0.3",
+    "expo-file-system": "~57.0.0",
+    "expo-font": "~57.0.0",
+    "expo-linking": "~57.0.2",
+    "expo-localization": "~57.0.0",
+    "expo-local-authentication": "~57.0.0",
+    "expo-network": "~57.0.0",
+    "expo-crypto": "~57.0.0",
+    "expo-router": "~57.0.4",
+    "expo-secure-store": "~57.0.0",
+    "expo-sharing": "~57.0.3",
+    "expo-splash-screen": "~57.0.2",
+    "expo-status-bar": "~57.0.0",
+    "react": "19.2.3",
+    "react-dom": "19.2.3",
+    "react-hook-form": "^7.81.0",
+    "react-native": "0.86.0",
+    "react-native-gesture-handler": "~2.32.0",
+    "react-native-reanimated": "4.5.0",
+    "react-native-safe-area-context": "~5.7.0",
+    "react-native-screens": "4.25.2",
+    "react-native-web": "~0.21.0",
+    "react-native-worklets": "0.10.0",
+    "zod": "^4.4.3"
+  },
+  "devDependencies": {
+    "@testing-library/react-native": "^14.0.1",
+    "@types/jest": "^29.5.14",
+    "@types/react": "~19.2.2",
+    "eslint": "^9.39.1",
+    "eslint-config-expo": "~57.0.0",
+    "eslint-import-resolver-typescript": "^4.4.5",
+    "jest": "^29.7.0",
+    "jest-expo": "~57.0.1",
+    "openapi-typescript": "^7.13.0",
+    "prettier": "^3.9.5",
+    "react-test-renderer": "19.2.3",
+    "typescript": "~5.9.2"
+  },
+  "jest": {
+    "preset": "jest-expo",
+    "setupFilesAfterEnv": [
+      "<rootDir>/jest.setup.ts"
+    ],
+    "collectCoverageFrom": [
+      "src/**/*.{ts,tsx}",
+      "!src/api/schema.generated.ts"
+    ]
+  },
+  "expo": {
+    "install": {
+      "exclude": [
+        "typescript"
+      ]
+    }
+  }
+}

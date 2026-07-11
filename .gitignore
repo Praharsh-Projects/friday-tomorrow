@@ -1,0 +1,35 @@
+# Local configuration and secrets
+.env
+.env.*
+!.env.example
+
+# Python
+api/.venv/
+api/.pytest_cache/
+api/.mypy_cache/
+api/.ruff_cache/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+api/**/__pycache__/
+api/**/*.py[cod]
+api/*.db
+api/*.sqlite*
+
+# Node / Expo
+node_modules/
+mobile/node_modules/
+mobile/.expo/
+mobile/dist/
+mobile/coverage/
+mobile/.eslintcache
+
+# End-to-end output
+playwright-report/
+test-results/
+
+# IDE / OS
+.DS_Store
+.idea/
+.vscode/
+*.swp
